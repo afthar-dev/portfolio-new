@@ -12,7 +12,14 @@ export interface Entry {
 export const entries: Entry[] = [
   {
     kind: 'Work',
-    period: 'Jun 2026 to Present',
+    period: 'Oct 2026 to Present',
+    org: 'ecogo.ai',
+    title: 'Full Stack Developer',
+    location: 'Kochi, India',
+  },
+  {
+    kind: 'Work',
+    period: 'Jun 2026 to Sep 2026',
     org: '8 Chili',
     title: 'Full Stack Developer',
     location: 'Bangalore, India',

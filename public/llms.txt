@@ -17,7 +17,8 @@ React, Next.js, TypeScript, Tailwind CSS, Node.js, Express, PostgreSQL, MySQL, M
 
 ## Experience
 
-- Full Stack Developer at 8 Chili, Bangalore, June 2026 to now. Internal project management and HRMS platform.
+- Full Stack Developer at ecogo.ai (Ecogo Software Solutions), Kochi, October 2026 to now. FareOS, an AI travel booking engine for travel agencies: the booking engine and back office tools.
+- Full Stack Developer at 8 Chili, Bangalore, June 2026 to September 2026. Internal project management and HRMS platform.
 - Full Stack Developer, freelance, at MAS Design and Code, November 2025 to May 2026. Role based HRMS, company site, form automations.
 - Frontend Developer Intern at Talks and Talks, February 2025 to August 2025. React interfaces, cut initial load by about 30 percent.
 

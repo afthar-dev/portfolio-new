@@ -13,8 +13,15 @@ const slide = {
 };
 
 interface ProjectRowProps extends Project {
-  /** False on touch layouts, where hover never fires: keep the image open. */
-  hoverable: boolean;
+  /**
+   * How the small image between the title halves behaves.
+   * - `open`: always shown (touch layouts, where hover never fires).
+   * - `hover`: slides open on hover (desktop under reduced motion).
+   * - `off`: not drawn; the section shows a floating preview instead.
+   */
+  inline: 'open' | 'hover' | 'off';
+  /** Tells the section which row the cursor is on, for the floating preview. */
+  onHoverChange?: (hovered: boolean) => void;
 }
 
 export default function ProjectRow({
@@ -24,12 +31,14 @@ export default function ProjectRow({
   year,
   href,
   image,
-  hoverable,
+  inline,
+  onHoverChange,
 }: ProjectRowProps) {
   const [isActive, setIsActive] = useState(false);
   const reduceMotion = useReducedMotion();
   const external = href?.startsWith('http');
-  const isOpen = hoverable ? isActive : true;
+  const hoverable = inline !== 'open';
+  const isOpen = inline === 'open' || (inline === 'hover' && isActive);
 
   const content = (
     <>
@@ -37,6 +46,7 @@ export default function ProjectRow({
         <span>{title1}</span>
 
         {/* Only the image moves; the two title halves stay put around it. */}
+        {inline !== 'off' && (
         <motion.span
           variants={slide}
           initial="closed"
@@ -53,6 +63,7 @@ export default function ProjectRow({
             className="mx-3 h-full w-auto max-w-none rounded-lg object-cover"
           />
         </motion.span>
+        )}
 
         <span className="flex items-center gap-3">
           {title2}
@@ -85,8 +96,14 @@ export default function ProjectRow({
       viewport={{ once: true, amount: 0.4 }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       whileTap={reduceMotion || hoverable ? undefined : { scale: 0.99 }}
-      onMouseEnter={() => setIsActive(true)}
-      onMouseLeave={() => setIsActive(false)}
+      onMouseEnter={() => {
+        setIsActive(true);
+        onHoverChange?.(true);
+      }}
+      onMouseLeave={() => {
+        setIsActive(false);
+        onHoverChange?.(false);
+      }}
     >
       {href ? (
         <Link

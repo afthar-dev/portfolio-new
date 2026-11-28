@@ -24,7 +24,7 @@ export const siteDescription =
 export const siteKeywords = [
   'full stack developer',
   'web developer Kerala',
-  'web developer Bangalore',
+  'web developer Kochi',
   'freelance web developer India',
   'website development',
   'web app development',
