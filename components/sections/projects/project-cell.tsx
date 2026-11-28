@@ -1,6 +1,6 @@
-import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
-import type { GalleryProject } from './projects-data';
+import { allProjects, hostOf, type GalleryProject } from './projects-data';
+import ProjectFrame from './project-frame';
 
 interface ProjectCellProps {
   project: GalleryProject;
@@ -18,21 +18,22 @@ export default function ProjectCell({
   className = 'w-full md:w-[var(--cell-width,50%)]',
   ref,
 }: ProjectCellProps) {
-  const { name, description, year, image, href } = project;
+  const { name, description, year, image, href, frame, status, stack } =
+    project;
 
   const body = (
     <>
-      <div className="relative aspect-[3/2] w-full overflow-hidden rounded-2xl bg-foreground/5">
-        <Image
-          src={image}
-          alt={`${name}, ${description}`}
-          fill
-          sizes="(max-width: 768px) 100vw, 50vw"
-          className="object-cover"
-        />
-      </div>
+      <ProjectFrame
+        src={image}
+        alt={`${name}, ${description}`}
+        frame={frame}
+        host={hostOf(href)}
+        status={status}
+        sizes="(max-width: 768px) 100vw, 66vw"
+        priority={name === allProjects[0].name}
+      />
 
-      <div className="mt-4 flex flex-col gap-1">
+      <div className="mt-4 flex flex-col gap-1.5">
         <h3 className="font-heading flex items-center gap-2 text-lg uppercase tracking-tight text-foreground sm:text-xl">
           {name}
           {href && (
@@ -42,10 +43,21 @@ export default function ProjectCell({
             />
           )}
         </h3>
-        <p className="max-w-[42ch] text-sm text-foreground/60">{description}</p>
-        <p className="text-xs uppercase tracking-[0.2em] text-foreground/40">
-          {year}
-        </p>
+        <p className="max-w-[46ch] text-sm text-foreground/60">{description}</p>
+
+        <div className="mt-1 flex flex-wrap items-center gap-1.5">
+          {stack.map((tech) => (
+            <span
+              key={tech}
+              className="rounded-full border border-foreground/15 px-2.5 py-0.5 text-[11px] text-foreground/70"
+            >
+              {tech}
+            </span>
+          ))}
+          <span className="ml-1 text-xs uppercase tracking-[0.2em] text-foreground/40">
+            {year}
+          </span>
+        </div>
       </div>
     </>
   );

@@ -97,8 +97,14 @@ const structuredData = {
       image: `${siteUrl}/images/me-avatar.png`,
       email: 'mailto:aftharafthar5@gmail.com',
       sameAs: socialProfiles,
+      worksFor: {
+        '@type': 'Organization',
+        name: 'ecogo.ai',
+        url: 'https://ecogo.ai',
+      },
       address: {
         '@type': 'PostalAddress',
+        addressLocality: 'Kochi',
         addressRegion: 'Kerala',
         addressCountry: 'IN',
       },
