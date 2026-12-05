@@ -9,7 +9,7 @@ import {
 } from "framer-motion";
 
 const text =
-  "Small businesses hire me when they've outgrown spreadsheets. I build the bookings, tools and follow-ups that let them stop doing it by hand.";
+  "Give me wifi and enough caffeine, and I'll build the websites and tools your business runs on, from anywhere. Tell me what you need.";
 
 /**
  * Letters carry a running index across the whole sentence so each one owns an
