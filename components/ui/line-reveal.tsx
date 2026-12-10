@@ -16,6 +16,8 @@ const word: Variants = {
 interface LineRevealProps {
   text: string;
   className?: string;
+  /** The element to render. A page's main statement should be its h1. */
+  as?: 'p' | 'h1' | 'h2';
 }
 
 /**
@@ -30,8 +32,12 @@ interface LineRevealProps {
  * Lines are measured after layout rather than hard-coded, so the effect
  * survives reflow at any width.
  */
-export default function LineReveal({ text, className }: LineRevealProps) {
-  const ref = useRef<HTMLParagraphElement>(null);
+export default function LineReveal({
+  text,
+  className,
+  as = 'p',
+}: LineRevealProps) {
+  const ref = useRef<HTMLHeadingElement & HTMLParagraphElement>(null);
   const [lineOf, setLineOf] = useState<number[]>([]);
   const reduceMotion = useReducedMotion();
   const words = text.split(' ');
@@ -64,11 +70,14 @@ export default function LineReveal({ text, className }: LineRevealProps) {
   }, [text]);
 
   if (reduceMotion) {
-    return <p className={className}>{text}</p>;
+    const Tag = as;
+    return <Tag className={className}>{text}</Tag>;
   }
 
+  const MotionTag = motion[as];
+
   return (
-    <motion.p
+    <MotionTag
       ref={ref}
       initial="hidden"
       whileInView="show"
@@ -93,6 +102,6 @@ export default function LineReveal({ text, className }: LineRevealProps) {
           </span>{' '}
         </Fragment>
       ))}
-    </motion.p>
+    </MotionTag>
   );
 }
