@@ -134,8 +134,11 @@ export default function ContactForm() {
 
   const pick = (key: 'projectType' | 'budget', value: string) => {
     set(key, value);
+    // Go to a fixed step rather than "one more": a double tap fires this
+    // twice, and counting up would skip the next question.
+    const next = step + 1;
     // A short beat so the tick registers before the question changes.
-    window.setTimeout(() => setStep((s) => s + 1), reduceMotion ? 0 : 220);
+    window.setTimeout(() => setStep(next), reduceMotion ? 0 : 220);
   };
 
   const next = (event: FormEvent<HTMLFormElement>) => {
